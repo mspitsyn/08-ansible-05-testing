@@ -12,7 +12,6 @@ platforms:
 provisioner:
   name: ansible
   role_name: vector-role
-warn_list: vector-role
 verifier:
   name: ansible
 scenario:
