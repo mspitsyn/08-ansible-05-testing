@@ -807,3 +807,22 @@ scenario:
 ![task-4-1](img/task-4-1.png)  
 
 #### 5. Пропишите правильную команду в tox.ini, чтобы запускался облегчённый сценарий.  
+
+```shell  
+# vector-role/tox.ini
+[tox]
+minversion = 1.8
+basepython = python3.6
+envlist = py{37}-ansible{210,30}
+skipsdist = true
+
+[testenv]
+passenv = *
+deps =
+    -r tox-requirements.txt
+    ansible210: ansible<3.0
+    ansible30: ansible<3.1
+commands =
+    {posargs:molecule test -s tox --destroy always}  
+```
+![task-5-1](img/task-5-1.png)
