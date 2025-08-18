@@ -6,8 +6,8 @@ role_name_check: 1
 driver:
   name: docker
 lint: |
-  ansible-lint .
-  yamllint .
+  .ansible-lint .
+  .yamllint .
 platforms:
   - name: sad_merkle
     image: docker.io/pycontribs/ubuntu:latest
