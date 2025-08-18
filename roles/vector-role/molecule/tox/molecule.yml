@@ -2,6 +2,7 @@
 ---
 dependency:
   name: galaxy
+role_name_check: 1
 driver:
   name: podman
 platforms:
@@ -10,10 +11,11 @@ platforms:
     pre_build_image: true
 provisioner:
   name: ansible
+  role_name: vector-role
+warn_list: vector-role
 verifier:
   name: ansible
 scenario:
-  idempotent: false
   test_sequence:
     - destroy
     - create
